@@ -1,8 +1,8 @@
 # KPL BP Dataset — 王者荣耀职业赛事 BP 数据集
 
-> **一句话定位**：把王者荣耀职业赛事（KPL 春季赛/夏季赛/年度总决赛、世界冠军杯、冬季冠军杯、挑战者杯）**逐局的 Ban/Pick（BP）过程**，从腾讯官方赛事数据接口整理成可直接分析的 JSON / CSV / SQLite 数据集——面向复盘、统计研究与工具开发，**非官方、非商业**。
+> **一句话定位**：把王者荣耀职业赛事（KPL 春季赛/夏季赛/年度总决赛、世界冠军杯、冬季冠军杯、挑战者杯）**逐局的 Ban/Pick（BP）过程**，从腾讯官方赛事数据接口整理成可直接分析的 JSON / CSV / SQLite 数据集——面向复盘、统计研究与工具开发，**非官方项目**；原创代码与文档采用 MITNC-1.0，`data/` 数据版权归腾讯及 KPL 官方、不在该许可范围内。
 
-> **数据来源必须先读**：全部 BP 记录来自腾讯官方赛事数据域 `prod.comp.smoba.qq.com`，即 KPL 赛事数据中心页面（`pvp.qq.com/matchdata/`）自身调用的同一套接口。**这是非官方数据**：赛事与对局数据的**著作权归腾讯 / 王者荣耀赛事方所有**，本仓库只是对公开数据的整理与结构化，不主张数据本身的版权。转载、引用或二次分发请**注明数据来源与本仓库链接**（<https://github.com/Fire-Phoenixs/kpl-bp-dataset>），并遵守 [LICENSE](LICENSE) 的非商业条款。详见 [docs/source.md](docs/source.md) 与 [NOTICE](NOTICE)。
+> **数据来源必须先读**：全部 BP 记录来自腾讯官方赛事数据域 `prod.comp.smoba.qq.com`，即 KPL 赛事数据中心页面（`pvp.qq.com/matchdata/`）自身调用的同一套接口。**这是非官方数据**：赛事与对局数据的**著作权归腾讯及 KPL 官方（王者荣耀赛事方）所有**，本仓库只是对公开数据的整理与结构化，不主张数据本身的版权。`data/` 不在 [LICENSE](LICENSE) 的 MITNC-1.0 授权范围内。转载、引用或二次分发数据请**注明数据来源与本仓库链接**（<https://github.com/Fire-Phoenixs/kpl-bp-dataset>），并遵守权利人的条款。详见 [docs/source.md](docs/source.md) 与 [NOTICE](NOTICE)。
 
 - 结构化产物：每局一条 `battles.jsonl` + 每手 BP 一条 `draft-actions.csv` + 宽表 `battles.csv`，三种粒度互相可复算
 - 统计产物：英雄 ban/pick/胜率（全量 / 按年 / 按赛事）、战队战绩、蓝红方与首抢方胜率、BP 长度分布
@@ -62,8 +62,9 @@
 ```text
 kpl-bp-dataset/
 ├─ README.md                  # 本文件
-├─ LICENSE                    # 整理结构 / 元数据 / 脚本的许可（CC BY-NC 4.0 + 数据事实不主张版权）
-├─ NOTICE                     # 来源、采集日期、免责与非商业声明
+├─ LICENSE                    # 许可范围说明：原创代码与文档 MITNC-1.0；data/ 不纳入授权
+├─ LICENSE-MITNC-1.0.txt      # MITNC-1.0（MIT + NO CLAUDE）完整许可证原文
+├─ NOTICE                     # 来源、采集日期、数据权利与免责声明
 ├─ data/
 │  ├─ leagues.json            # 赛事索引（含 matches / games / games_with_bp / games_complete）
 │  ├─ matches.csv             # 大场（BO 系列赛）表
@@ -266,12 +267,12 @@ node scripts/validate-dataset.mjs
 - 提交前建议：`node scripts/validate-dataset.mjs --data-dir data --strict-len`（把非标准 BP 长度也视为失败）
 - 采集产物 `data/raw/` 与 `*.sqlite` 已在 `.gitignore` 中忽略，不进入版本库
 
-## 8. 许可、免责与非商业声明
+## 8. 许可、免责与权利声明
 
-- **数据**：赛事与对局数据的著作权归 **腾讯 / 王者荣耀赛事方** 所有。本仓库整理者**不主张对数据事实部分的著作权**。
-- **整理结构 / 元数据 / 脚本**：按 **CC BY-NC 4.0**（署名—非商业性使用 4.0 国际）授权，见 [LICENSE](LICENSE)。在权利人允许的范围内使用；如与本仓库许可冲突，以权利人要求为准。
+- **原创代码与文档**：本仓库自行编写的代码、SQL、配置与文档表达（包括 `scripts/`、`sql/`、`.github/` 及原创说明文字）采用 **MITNC-1.0（MIT + NO CLAUDE）** 许可，完整原文见 [LICENSE-MITNC-1.0.txt](LICENSE-MITNC-1.0.txt)，适用范围见 [LICENSE](LICENSE)。除许可明确排除的 Anthropic, PBC 及其关联方外，他人可按 MIT 式宽松条款使用、修改和分发，但须遵守 MITNC-1.0 的全部条件。
+- **数据**：`data/` 下的原始与派生数据（含 `data/stats/` 聚合统计）**不在 MITNC-1.0 授权范围内**。赛事与对局数据的著作权归 **腾讯及 KPL 官方（王者荣耀赛事方）** 所有；本仓库整理者不主张对数据事实部分的著作权，也不授予任何超出权利人许可范围的权利。
+- **数据使用提示**：请遵守数据权利人的条款与适用法律；未经相关权利人许可，请勿将 `data/` 数据用于商业目的（含付费产品、商业模型训练数据集售卖、广告变现等）或大规模再分发。
 - **非官方**：本项目与腾讯、天美工作室群、KPL 官方无隶属或授权关系，不得以「官方数据」「官方合作」名义传播。
-- **非商业**：不得将本数据集或其衍生数据用于商业目的（含付费产品、商业模型训练数据集售卖、广告变现等）。
 - **免责**：数据按「现状」提供，不保证完整性、准确性或时效性；因使用本数据产生的任何后果由使用者自行承担。
 - **下架**：如权利人认为本仓库内容不妥，请通过 Issue 联系，我们会立即删除相关内容。
 
@@ -282,7 +283,7 @@ node scripts/validate-dataset.mjs
   title  = {KPL BP Dataset: 王者荣耀职业赛事逐局 Ban/Pick 数据集},
   author = {kpl-bp-dataset contributors},
   year   = {2026},
-  note   = {非官方整理，数据著作权归腾讯/王者荣耀赛事方；仅限研究与开发用途},
+  note   = {非官方整理，数据著作权归腾讯及 KPL 官方；原创代码与文档采用 MITNC-1.0，data/ 不在该许可范围内},
   url    = {https://github.com/Fire-Phoenixs/kpl-bp-dataset}
 }
 ```
